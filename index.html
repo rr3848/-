@@ -1,53 +1,743 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夜巡 · 校园潜行</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SolarScope · 交互太阳系</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
-:root{--bg:#0c120e;--panel:#18231b;--line:#354938;--cream:#f1f5e9;--muted:#b2c0ae;--lime:#d3ff72;--red:#ff7665;--gold:#ffd36e}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 45% -20%,#253326 0,transparent 56%),var(--bg);color:var(--cream);font-family:'Noto Sans SC',sans-serif;min-height:100vh}.shell{max-width:1480px;margin:auto;padding:24px 30px 30px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:17px}.brand{display:flex;gap:13px;align-items:center}.sigil{width:40px;height:40px;border:1px solid #52654c;border-radius:12px;display:grid;place-items:center;color:var(--lime);font-size:22px;background:#1b261b}.wordmark{font:500 12px 'DM Mono',monospace;letter-spacing:.17em;color:var(--muted)}.wordmark b{display:block;color:var(--cream);letter-spacing:.08em;font-size:14px;margin-top:3px}.status{font:11px 'DM Mono',monospace;color:var(--lime);letter-spacing:.09em}.hero{display:flex;justify-content:space-between;align-items:end;padding:20px 0 18px}.eyebrow{font:10px 'DM Mono',monospace;letter-spacing:.18em;color:var(--lime);text-transform:uppercase}.hero h1{margin:4px 0 0;font-size:30px;letter-spacing:.07em}.hero p{margin:6px 0 0;color:var(--muted);font-size:12px}.runbox{display:flex;gap:8px;align-items:center;font:11px 'DM Mono',monospace;color:var(--muted)}.runbox strong{font-size:21px;color:var(--cream);font-weight:500}.main{display:grid;grid-template-columns:minmax(550px,1fr) 290px;gap:14px}.gamebox,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}.gamehead{height:42px;padding:0 15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font:10px 'DM Mono',monospace;color:var(--muted);letter-spacing:.08em}.live{color:var(--lime)}canvas{display:block;width:100%;aspect-ratio:800/480;image-rendering:pixelated;touch-action:none;cursor:crosshair}.gamefoot{display:flex;justify-content:space-between;align-items:center;padding:11px 15px;border-top:1px solid var(--line);font:10px 'DM Mono',monospace;color:var(--muted)}.keys{color:var(--cream)}.side{display:flex;flex-direction:column;gap:12px}.card{padding:15px}.cardtitle{display:flex;justify-content:space-between;align-items:center;font:10px 'DM Mono',monospace;letter-spacing:.12em;color:var(--muted);margin-bottom:13px}.cardtitle i{font-style:normal;color:var(--lime)}.metergrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.meter{padding:10px;background:#111711;border:1px solid #253126;border-radius:9px}.meter label{font:9px 'DM Mono',monospace;color:var(--muted);display:block;letter-spacing:.1em}.meter strong{display:block;font:21px 'DM Mono',monospace;margin-top:3px}.meter small{font-size:9px;color:var(--muted)}.heat{display:flex;gap:4px;height:27px;align-items:end}.heat span{flex:1;background:#91b859;border-radius:2px 2px 0 0;min-height:3px;transition:height .3s}.insight{font-size:11px;line-height:1.8;color:#c1cbbd;min-height:40px}.insight b{color:var(--gold);font-weight:500}.minirow{display:flex;justify-content:space-between;font:9px 'DM Mono',monospace;color:var(--muted);margin-top:6px}.inventory{display:flex;gap:7px}.item{flex:1;border:1px solid #354335;background:#111711;padding:8px 7px;border-radius:8px;cursor:pointer;color:var(--cream);font:10px 'Noto Sans SC';text-align:left}.item:hover,.item.active{border-color:var(--lime);color:var(--lime)}.item span{display:block;font-size:16px;margin-bottom:3px}.item small{color:var(--muted);font:9px 'DM Mono',monospace}.buttons{display:flex;gap:7px;margin-top:11px}.btn{border:1px solid #455544;background:transparent;color:var(--cream);border-radius:8px;padding:9px 12px;font:10px 'Noto Sans SC';cursor:pointer}.btn:hover{border-color:var(--lime);color:var(--lime)}.btn.primary{background:var(--lime);color:#11170e;border-color:var(--lime);font-weight:700}.hint{font-size:10px;line-height:1.7;color:var(--muted)}.toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:20px 28px;background:#111912ed;border:1px solid #516349;border-radius:14px;text-align:center;display:none;z-index:3;box-shadow:0 16px 70px #000b;min-width:250px}.toast.show{display:block}.toast h2{margin:0 0 5px;font-size:21px}.toast p{color:var(--muted);font-size:12px;margin:0 0 14px}.footnote{padding-top:12px;text-align:center;color:#596659;font:9px 'DM Mono',monospace;letter-spacing:.05em}
-@media(max-width:900px){.main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.hero h1{font-size:24px}}@media(max-width:590px){.shell{padding:14px}.main{display:block}.side{display:flex;margin-top:12px}.hero{align-items:start}.hero p{max-width:250px}.runbox{font-size:9px}.runbox strong{font-size:17px}.status{font-size:9px}}
- .missionline{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--cream);margin:4px 0 8px}.missionline strong{font:11px 'DM Mono',monospace;color:var(--gold)}.progress{height:6px;border-radius:6px;background:#303b30;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--lime);transition:width .25s}.exitline{margin:12px 0 5px;color:var(--muted)}.exitline strong{color:var(--muted)}.exitline strong.ready{color:var(--lime)}.tip{font-size:10px;line-height:1.7;color:var(--muted);margin:8px 0 0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#03050d;font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#e8eefc}
+#scene{position:absolute;inset:0}
+canvas{display:block}
 
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 14px}.levelbtn{border:1px solid #425744;background:#121b14;color:var(--cream);border-radius:9px;padding:9px 7px;text-align:left;cursor:pointer;min-width:0}.levelbtn strong{display:block;font-size:11px}.levelbtn small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.levelbtn.active{border-color:var(--lime);box-shadow:inset 0 0 0 1px #d3ff7260;background:#263623}.levelbtn.locked{opacity:.52;cursor:not-allowed}.cardtitle{font-size:11px}.meter label,.hint,.tip,.insight{color:#c3d0bf}.meter{background:#111a13}.gamebox{box-shadow:0 18px 55px #0005}.canvas-legend{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);font-size:10px;color:#d7e2d2}.canvas-legend span{display:flex;align-items:center;gap:5px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.leveltag{display:inline-flex;gap:8px;padding:5px 10px;border:1px solid #52674d;border-radius:30px;color:var(--lime);font-size:10px;margin-top:10px}.dlsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}.dlsteps span{border:1px solid #41523d;border-radius:7px;text-align:center;padding:6px 3px;color:var(--lime);font:9px 'DM Mono',monospace}.dlcard p{font-size:10px;line-height:1.8;color:#d4dfd0;margin:7px 0}
+/* 顶部标题 */
+#topbar{position:absolute;top:0;left:0;right:0;padding:18px 26px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:10}
+.brand{font-size:22px;font-weight:700;letter-spacing:2px;background:linear-gradient(90deg,#7fd4ff,#c9a6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand small{display:block;font-size:11px;font-weight:400;letter-spacing:4px;color:#7c8aa8;-webkit-text-fill-color:#7c8aa8;margin-top:4px}
+#dateChip{pointer-events:auto;background:rgba(12,20,40,.72);border:1px solid rgba(120,180,255,.25);border-radius:10px;padding:10px 16px;text-align:right;backdrop-filter:blur(8px)}
+#dateChip .d{font-size:20px;font-weight:600;letter-spacing:1px}
+#dateChip .s{font-size:11px;color:#8fa4c8;margin-top:3px}
+
+/* 通用面板 */
+.panel{position:absolute;background:rgba(10,17,34,.78);border:1px solid rgba(120,170,255,.18);border-radius:12px;backdrop-filter:blur(10px);z-index:10}
+.panel h3{font-size:12px;font-weight:600;letter-spacing:1px;color:#8fa8d0;margin-bottom:12px;text-transform:uppercase}
+#left{left:22px;top:96px;width:210px;padding:16px;display:flex;flex-direction:column;gap:18px;max-height:calc(100% - 170px);overflow-y:auto}
+#right{right:22px;top:96px;width:232px;padding:16px;display:flex;flex-direction:column;gap:16px;max-height:calc(100% - 170px);overflow-y:auto}
+.panel::-webkit-scrollbar{width:4px}
+.panel::-webkit-scrollbar-thumb{background:rgba(120,170,255,.3);border-radius:2px}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 10px;border:1px solid rgba(120,170,255,.3);border-radius:7px;background:rgba(30,50,90,.35);color:#dce8ff;font-size:12px;cursor:pointer;transition:.18s;user-select:none}
+.btn:hover{background:rgba(60,100,170,.5);border-color:rgba(140,200,255,.6)}
+.btn.active{background:linear-gradient(135deg,#2f6fd0,#7a4fd0);border-color:transparent;color:#fff}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap}
+.btn.wide{width:100%}
+
+/* 时间机器 */
+#timeVal{font-size:13px;color:#7fd4ff;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.speedbar{display:flex;gap:5px;margin-top:8px}
+
+/* 开关 */
+.tog{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#c3d2ee;padding:4px 0;cursor:pointer}
+.tog input{accent-color:#5aa0ff;width:14px;height:14px;cursor:pointer}
+
+/* 行星详情 */
+#detail{display:none}
+#detail .pname{font-size:19px;font-weight:700;margin-bottom:2px}
+#detail .pen{font-size:10px;color:#7c8aa8;letter-spacing:2px;margin-bottom:12px}
+#detail .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+#detail .cell{background:rgba(30,48,84,.45);border-radius:6px;padding:7px 8px}
+#detail .cell b{display:block;font-size:14px;font-weight:600;color:#9fd8ff}
+#detail .cell span{font-size:10px;color:#8fa4c8}
+#detail .fact{font-size:11px;line-height:1.6;color:#b9c8e4;background:rgba(120,90,200,.15);border-left:2px solid #9a7fe0;padding:8px 10px;border-radius:0 6px 6px 0}
+
+/* 底部控制条 */
+#bottom{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:10px 14px;background:rgba(10,17,34,.8);border:1px solid rgba(120,170,255,.2);border-radius:12px;backdrop-filter:blur(10px);z-index:10}
+#bottom .sep{width:1px;height:22px;background:rgba(120,170,255,.2);margin:0 3px}
+#bottom select{background:rgba(30,50,90,.5);color:#dce8ff;border:1px solid rgba(120,170,255,.3);border-radius:6px;padding:6px 8px;font-size:12px;outline:none}
+
+/* 导览解说 */
+#narration{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);width:min(620px,80%);background:rgba(10,17,34,.85);border:1px solid rgba(150,190,255,.3);border-radius:12px;padding:16px 22px;backdrop-filter:blur(10px);z-index:11;display:none}
+#narration .nt{font-size:17px;font-weight:700;margin-bottom:6px}
+#narration .nb{font-size:13px;line-height:1.7;color:#c3d2ee}
+#narration .np{position:absolute;right:16px;top:16px;font-size:11px;color:#7c8aa8}
+
+/* 模态框 */
+#modal{position:absolute;inset:0;background:rgba(2,5,12,.82);z-index:30;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+#modal .box{background:#0c1428;border:1px solid rgba(120,170,255,.3);border-radius:14px;padding:26px 30px;width:min(720px,90%);max-height:86%;overflow-y:auto}
+#modal h2{font-size:18px;margin-bottom:6px}
+#modal .sub{font-size:12px;color:#8fa4c8;margin-bottom:20px}
+#modal .close{float:right;cursor:pointer;color:#8fa4c8;font-size:20px;line-height:1}
+#modal .close:hover{color:#fff}
+.sec{font-size:13px;font-weight:600;color:#9fd8ff;margin:16px 0 8px;padding-left:9px;border-left:2px solid #5aa0ff}
+#courseBox p{font-size:12px;line-height:1.85;color:#c3d2ee;margin-bottom:8px}
+.tag{display:inline-block;background:rgba(90,160,255,.15);border:1px solid rgba(90,160,255,.35);border-radius:5px;padding:3px 9px;font-size:11px;color:#9fd8ff;margin:0 5px 5px 0}
+.cmp{display:flex;align-items:center;gap:12px;margin-bottom:11px;font-size:12px}
+.cmp .cn{width:56px;color:#c3d2ee}
+.cmp .cbar{height:18px;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:10px;color:#04101f;font-weight:600;min-width:40px}
+
+/* 标签 */
+.label{position:absolute;transform:translate(-50%,-50%);font-size:11px;color:#cfe0ff;pointer-events:none;z-index:5;text-shadow:0 1px 4px #000;white-space:nowrap}
+.label::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#7fd4ff;margin-right:5px;vertical-align:middle}
+
+/* 加载 */
+#loading{position:absolute;inset:0;background:#03050d;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+#loading .t{font-size:24px;letter-spacing:6px;background:linear-gradient(90deg,#7fd4ff,#c9a6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#loading .bar{width:240px;height:3px;background:rgba(120,170,255,.2);border-radius:2px;overflow:hidden}
+#loading .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7fd4ff,#c9a6ff);transition:width .3s}
+#loading .st{font-size:11px;color:#7c8aa8;letter-spacing:1px}
+
+/* 标签页 */
+.tabs{display:flex;gap:4px;margin-bottom:14px;border-bottom:1px solid rgba(120,170,255,.18);padding-bottom:8px}
+.tab{flex:1;text-align:center;font-size:11px;padding:6px 2px;border-radius:6px;cursor:pointer;color:#8fa4c8;transition:.18s;white-space:nowrap}
+.tab:hover{background:rgba(60,100,170,.3)}
+.tab.active{background:linear-gradient(135deg,#2f6fd0,#7a4fd0);color:#fff}
+.tabpane{display:none}
+.tabpane.active{display:block}
+
+/* 图表 */
+.chartBox{width:100%;height:196px;background:rgba(5,10,24,.6);border-radius:8px;border:1px solid rgba(120,170,255,.15);position:relative;cursor:pointer}
+.chartBox canvas{width:100%;height:100%;display:block}
+.chartTip{position:absolute;bottom:5px;left:8px;font-size:10px;color:#66799c;pointer-events:none}
+.metricRow{display:flex;gap:5px;margin-bottom:10px}
+.metricRow .btn{flex:1;padding:5px 2px;font-size:10px}
+.lawStat{display:flex;justify-content:space-between;align-items:center;background:rgba(30,48,84,.5);border-radius:6px;padding:7px 10px;margin-top:8px;font-size:11px}
+.lawStat b{font-size:14px;color:#7fd4ff;font-variant-numeric:tabular-nums}
+.slider{width:100%;margin:10px 0 2px;accent-color:#5aa0ff;cursor:pointer}
+.predRow{display:flex;justify-content:space-between;font-size:11px;padding:4px 0;border-bottom:1px dashed rgba(120,170,255,.15)}
+.predRow span:last-child{font-variant-numeric:tabular-nums;color:#c3d2ee}
+
+.hint{font-size:10px;color:#66799c;line-height:1.5;margin-top:2px}
+kbd{background:rgba(120,170,255,.15);border:1px solid rgba(120,170,255,.3);border-radius:4px;padding:1px 5px;font-size:10px;font-family:inherit}
 </style>
 </head>
-<body><div class="shell">
-<header class="top"><div class="brand"><div class="sigil">✳</div><div class="wordmark">AFTER HOURS<b>夜巡 / CAMPUS SNEAK</b></div></div><div class="status">● NIGHT SHIFT / 23:47</div></header>
-<section class="hero"><div><div class="eyebrow">STEALTH SIMULATOR · ADAPTIVE PURSUIT</div><h1>闭馆以后，别走老路。</h1><p>完成三段夜巡路线。怪物会从你的行动序列中学习，提前判断下一步方向。</p><div class="leveltag">当前关卡 <b id="levelName">01 · 图书馆闭馆</b></div></div><div class="runbox">本轮 <strong id="run">01</strong>　<span>BEST <b id="best">—</b></span></div></section>
-<main class="main"><section class="gamebox"><div class="gamehead"><span><b id="mapName">01 / 校园平面图</b>　/　夜间潜行　<span id="mapSub">图书馆闭馆</span></span><span class="live">● <span id="state">潜行中</span></span></div><canvas id="game" width="800" height="480" aria-label="校园潜行地图，点击相邻格移动"></canvas><div class="canvas-legend"><span><i class="dot" style="background:#d3ff72"></i>你</span><span><i class="dot" style="background:#ff7665"></i>巡夜者</span><span><i class="dot" style="background:#ffd36e"></i>徽章</span><span><i class="dot" style="background:#617a5b"></i>墙体</span><span><i class="dot" style="background:#d3ff72"></i>出口</span></div><div class="gamefoot"><span>WASD / 方向键 移动　·　点击相邻格　·　空格 使用道具</span><span class="keys">噪声半径 <b id="noise">0</b>m</span></div></section>
-<aside class="side"><section class="card"><div class="cardtitle">关卡档案 / EPISODES<i>3 STAGES</i></div><div class="levels" id="levels"></div><div class="cardtitle">今夜任务 / MISSION<i id="missionState">进行中</i></div><div class="missionline"><span>校园徽章</span><strong id="badgeCount">0 / 3</strong></div><div class="progress"><span id="badgeProgress"></span></div><div class="missionline exitline"><span>南门出口</span><strong id="exitState">未解锁</strong></div><p class="tip" id="tip">先收集三枚徽章。点击相邻地砖，或用 WASD / 方向键移动。</p></section><section class="card"><div class="cardtitle">巡夜记录 / PATTERN<i>LIVE</i></div><div class="metergrid"><div class="meter"><label>追踪强度</label><strong id="track">00<span style="font-size:10px">%</span></strong><small>基于你的路线</small></div><div class="meter"><label>徽章</label><strong id="badges">0<span style="font-size:10px"> / 3</span></strong><small>收集校园徽章</small></div></div><div class="cardtitle" style="margin:14px 0 7px">你的常走方向 <span>近 8 步</span></div><div class="heat" id="heat"></div><div class="minirow"><span>← 左</span><span>直行</span><span>右 →</span></div></section>
-<section class="card"><div class="cardtitle">行为模型 / PURSUIT MODEL<i id="modelState">观察中</i></div><div class="metergrid"><div class="meter"><label>预测可信度</label><strong id="track">—<span style="font-size:10px">%</span></strong><small>下一步方向</small></div><div class="meter"><label>训练样本</label><strong id="sampleN">0</strong><small>本地行动序列</small></div></div><div class="insight" id="insight" style="margin-top:9px">模型正在观察你的路线，积累行动样本后开始预测。</div><div class="dlsteps"><span>输入层<br>近4步</span><span>隐藏层<br>8个神经元</span><span>输出层<br>3方向概率</span></div><p class="hint">小型前馈神经网络通过交叉熵与反向传播在线学习转向习惯；怪物按预测概率调整拦截方向。训练样本仅保存在本机浏览器。</p></section>
-<section class="card"><div class="cardtitle">口袋道具 / INVENTORY<span>SPACE</span></div><div class="inventory"><button class="item active" data-item="coin"><span>◉</span>响声硬币<small>× <b id="coinN">2</b></small></button><button class="item" data-item="smoke"><span>▧</span>迷雾弹<small>× <b id="smokeN">1</b></small></button></div><div class="buttons"><button class="btn primary" id="restart">重新开局 ↻</button><button class="btn" id="help">玩法说明</button></div></section>
-<section class="card"><div class="cardtitle">生存技巧 <i>FIELD GUIDE</i></div><div class="hint">怪物每步都会靠近你，尽量绕开它。响声硬币可以把它引向远处；迷雾弹会让它短暂失去方向。收齐徽章后，右下角的南门会亮起。</div></section></aside></main>
-<div class="footnote">A SMALL STEALTH GAME ABOUT BAD HABITS · BUILT FOR THE NIGHT OWLS</div></div><div class="toast" id="toast"><h2></h2><p></p><button class="btn primary" id="toastbtn">继续</button></div>
-<script>
-(()=>{'use strict';
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=20,H=12,S=40;
-const base=["####################","#....#......#......#","#....#......#......#","#...........#......#","#....###....#......#","#..................#","#..#......#........#","#..#......#........#","#..#...............#","#...........#......#","#...........#......#","####################"];
-const levels=[
- {name:'图书馆闭馆',place:'01 / 图书馆区',objective:'收集 3 枚徽章，从南门离开。',start:[2,2],monster:[16,8],badges:[[5,9],[13,2],[17,5]],exit:[18,9],walls:[],items:[2,1]},
- {name:'钟楼断电',place:'02 / 中庭与钟楼',objective:'穿过中庭断电区，收集 3 枚徽章。',start:[2,2],monster:[17,2],badges:[[7,5],[15,8],[3,9]],exit:[18,9],walls:[[8,3],[9,3],[10,3],[14,6],[15,6],[5,7]],items:[3,2]},
- {name:'体育馆封锁',place:'03 / 体育馆与南门',objective:'巡逻加快，避开封锁墙并完成最终逃脱。',start:[2,2],monster:[17,8],badges:[[8,2],[15,5],[4,9]],exit:[18,9],walls:[[7,2],[8,4],[9,4],[10,4],[14,5],[14,6],[5,8],[6,8],[11,8]],items:[3,2]}
-];
-let levelIndex=0,grid=[],p,m,badges=[],noise=[],smoke=0,history=[],run=1,coins=2,smokes=1,selected='coin',ended=false,steps=0,unlocked=Number(localStorage.getItem('sneakUnlocked')||0),episodeWins=JSON.parse(localStorage.getItem('sneakWins')||'{}');
-const $=id=>document.getElementById(id),key=(x,y)=>x+','+y,dist=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]),rand=n=>Math.floor(Math.random()*n),cur=()=>levels[levelIndex];
-function makeGrid(){grid=base.map(r=>r.split(''));for(const [x,y] of cur().walls)grid[y][x]='#'}function wall(x,y){return x<0||y<0||x>=W||y>=H||grid[y][x]==='#'}
-// Tiny online behavior-cloning MLP: 12 input bits (last four left/straight/right actions), 8 ReLU units, 3-way softmax.
-const M={n:0,w1:Array.from({length:8},()=>Array.from({length:12},()=>Math.random()*.18-.09)),b1:Array(8).fill(0),w2:Array.from({length:8},()=>Array.from({length:3},()=>Math.random()*.18-.09)),b2:Array(3).fill(0),samples:[],loss:0};
-try{const saved=JSON.parse(localStorage.getItem('sneakMLP')||'null');if(saved&&saved.w1&&saved.w2)Object.assign(M,saved)}catch{}
-function encode(seq){const x=Array(12).fill(0);seq.slice(-4).forEach((d,i)=>{if(d>=0&&d<3)x[i*3+d]=1});return x}
-function forward(seq){const x=encode(seq),h=M.w1.map((row,j)=>Math.max(0,row.reduce((s,w,i)=>s+w*x[i],M.b1[j]))),z=[0,1,2].map(k=>h.reduce((s,v,j)=>s+v*M.w2[j][k],M.b2[k])),mx=Math.max(...z),ex=z.map(v=>Math.exp(v-mx)),sum=ex.reduce((a,b)=>a+b,0);return{x,h,p:ex.map(v=>v/sum)}}
-function learn(){if(history.length<2)return;const seq=history.slice(-5,-1),target=history.at(-1),{x,h,p}=forward(seq),lr=.16,delta=p.map((v,i)=>v-(i===target?1:0));for(let j=0;j<8;j++)for(let k=0;k<3;k++)M.w2[j][k]-=lr*h[j]*delta[k];for(let k=0;k<3;k++)M.b2[k]-=lr*delta[k];for(let j=0;j<8;j++){let dh=0;for(let k=0;k<3;k++)dh+=M.w2[j][k]*delta[k];if(h[j]>0){for(let i=0;i<8;i++)M.w1[j][i]-=lr*dh*x[i];M.b1[j]-=lr*dh}}M.n++;M.loss=-Math.log(Math.max(p[target],1e-8));try{localStorage.setItem('sneakMLP',JSON.stringify(M))}catch{}}
-function renderLevels(){const el=$('levels');el.innerHTML='';levels.forEach((l,i)=>{const b=document.createElement('button'),locked=i>unlocked;b.className='levelbtn'+(i===levelIndex?' active':'')+(locked?' locked':'');b.disabled=locked;b.innerHTML=`<strong>${locked?'🔒 ':''}0${i+1} ${l.name}</strong><small>${episodeWins[i]?'✓ 已通关':locked?'先完成前一关':l.place}</small>`;b.onclick=()=>{if(i!==levelIndex){levelIndex=i;run=1;init()}};el.appendChild(b)})}
-function init(){const L=cur();makeGrid();p=[...L.start];m=[...L.monster];badges=L.badges.map(a=>[...a]);noise=[];smoke=0;history=[];ended=false;steps=0;coins=L.items[0];smokes=L.items[1];$('state').textContent='潜行中';$('coinN').textContent=coins;$('smokeN').textContent=smokes;$('toast').classList.remove('show');$('levelName').textContent=`0${levelIndex+1} · ${L.name}`;$('mapName').textContent=L.place;$('mapSub').textContent=L.objective;$('exitLabel').textContent=levelIndex===2?'最终出口':'南门出口';renderLevels();update();draw()}
-function update(){const total=M.samples.length,collected=cur().badges.length-badges.length,done=badges.length===0;$('run').textContent=String(run).padStart(2,'0');$('badges').innerHTML=`${collected}<span style="font-size:10px"> / ${cur().badges.length}</span>`;$('badgeCount').textContent=`${collected} / ${cur().badges.length}`;$('badgeProgress').style.width=collected/cur().badges.length*100+'%';$('exitState').textContent=done?'已解锁':'未解锁';$('exitState').classList.toggle('ready',done);$('missionState').textContent=ended?(episodeWins[levelIndex]?'本关完成':'本局结束'):(done?'出口已开放':'进行中');$('tip').textContent=ended?(episodeWins[levelIndex]?'本关已完成，可选择下一关继续。':'被发现了，重开本关再试。'):done?'出口开放！前往地图右下角的亮绿色出口。':cur().objective+' 点击相邻地砖或使用方向键。';const pred=forward(history).p,conf=Math.max(...pred);$('track').innerHTML=M.n<4?'—<span style="font-size:10px">%</span>':`${Math.round(conf*100)}<span style="font-size:10px">%</span>`;$('sampleN').textContent=M.n;$('modelState').textContent=M.n<4?'观察中':'在线学习';$('insight').textContent=M.n<4?'收集更多行动样本，模型才会开始影响追踪。':`模型倾向预测你下一步${['左转','直行','右转'][pred.indexOf(conf)]}（${Math.round(conf*100)}%）；改变节奏可打乱判断。`;$('noise').textContent=noise.length?noise[0].life*3:0;$('coinN').textContent=coins;$('smokeN').textContent=smokes;$('best').textContent=localStorage.getItem('sneakBest')||'—';renderLevels()}
-function move(dx,dy){if(ended)return;let nx=p[0]+dx,ny=p[1]+dy;if(wall(nx,ny))return;p=[nx,ny];const d=dx<0?0:dx>0?2:1;history.push(d);steps++;badges=badges.filter(b=>{if(b[0]===nx&&b[1]===ny){flash('徽章到手！',`${cur().badges.length-badges.length+1} / ${cur().badges.length} 已收集。`);return false}return true});learn();update();if(nx===cur().exit[0]&&ny===cur().exit[1]&&badges.length===0){finish(true);return}advanceMonster();noise=noise.map(n=>({...n,life:n.life-1})).filter(n=>n.life>0);if(smoke>0)smoke--;if(dist(p,m)===0){finish(false);return}update();draw()}
-function advanceMonster(){const L=cur(),candidates=[[m[0]+1,m[1]],[m[0]-1,m[1]],[m[0],m[1]+1],[m[0],m[1]-1]].filter(a=>!wall(...a));if(!candidates.length)return;let target=noise.length?noise[0].at:p;const pred=forward(history).p;const preferred=pred.indexOf(Math.max(...pred));const vector=[[ -1,0],[0,1],[1,0]][preferred];candidates.sort((a,b)=>{const score=q=>dist(q,target)+(smoke?2:0)-(M.n>=4&&q[0]-m[0]===vector[0]&&q[1]-m[1]===vector[1]?Math.max(.2,(pred[preferred]-.33)*2):0)+(Math.random()*.3);return score(a)-score(b)});if(Math.random()<(levelIndex===2?.08:.13)&&candidates.length>1)m=candidates[rand(candidates.length)];else m=candidates[0]}
-function use(){if(ended)return;if(selected==='coin'&&coins>0){coins--;const opts=[[m[0]+1,m[1]],[m[0]-1,m[1]],[m[0],m[1]+1],[m[0],m[1]-1]].filter(a=>!wall(...a));noise.unshift({at:opts.sort((a,b)=>dist(b,p)-dist(a,p))[0]||p,life:4});flash('叮——','硬币滚向远处，趁机换路。')}else if(selected==='smoke'&&smokes>0){smokes--;smoke=4;flash('雾起来了','怪物暂时失去方向，快移动！')}update();draw()}
-function finish(win){ended=true;$('state').textContent=win?'成功逃脱':'被抓住了';$('missionState').textContent=win?'本关完成':'本局结束';if(win){let best=Number(localStorage.getItem('sneakBest')||9999);if(steps<best)localStorage.setItem('sneakBest',String(steps));episodeWins[levelIndex]=true;localStorage.setItem('sneakWins',JSON.stringify(episodeWins));if(levelIndex<levels.length-1){unlocked=Math.max(unlocked,levelIndex+1);localStorage.setItem('sneakUnlocked',String(unlocked))}}update();const box=$('toast');box.querySelector('h2').textContent=win?(levelIndex===levels.length-1?'夜巡全通关！':'本关逃脱成功！'):'脚步声停在身后。';box.querySelector('p').textContent=win?`第 0${levelIndex+1} 关用 ${steps} 步完成。${levelIndex<2?'下一关已解锁，继续深入校园。':'所有路线均已完成。'}`:'路线暴露了。重开本关并改变走法。';box.querySelector('#toastbtn').textContent=win&&levelIndex<2?'进入下一关':win?'再玩一遍':'重试本关';box.classList.add('show');box.querySelector('#toastbtn').onclick=()=>{if(win&&levelIndex<2)levelIndex++;else run++;init()}}
-function flash(t,s){const box=$('toast');box.querySelector('h2').textContent=t;box.querySelector('p').textContent=s;box.querySelector('#toastbtn').textContent='继续';box.classList.add('show');box.querySelector('#toastbtn').onclick=()=>box.classList.remove('show');setTimeout(()=>box.classList.remove('show'),1300)}
-function draw(){ctx.clearRect(0,0,800,480);ctx.fillStyle='#101711';ctx.fillRect(0,0,800,480);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=x*S,py=y*S;if(grid[y][x]==='#'){ctx.fillStyle='#293a2d';ctx.fillRect(px,py,S,S);ctx.fillStyle='#314634';ctx.fillRect(px+2,py+2,S-4,S-4);ctx.fillStyle='#597052';ctx.fillRect(px+4,py+4,S-8,3)}else{ctx.fillStyle=(x+y)%2?'#1a2a1e':'#1d2e21';ctx.fillRect(px,py,S,S);ctx.strokeStyle='#304634';ctx.strokeRect(px,py,S,S)}}const labels=[[1,1,'图书馆'],[7,1,'中庭'],[13,1,'教学楼'],[1,5,'食堂'],[8,5,'钟楼广场'],[1,9,'体育馆'],[14,9,'南门']];for(const[x,y,n]of labels){ctx.fillStyle='#adbea8';ctx.font='bold 10px sans-serif';ctx.fillText(n,x*S+4,y*S+15)}for(const[x,y]of badges){ctx.fillStyle='#ffd36e';ctx.beginPath();ctx.arc(x*S+20,y*S+20,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#725522';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('✦',x*S+20,y*S+21);ctx.textAlign='left';ctx.textBaseline='alphabetic'}ctx.fillStyle=badges.length===0?'#d3ff72':'#596c50';ctx.fillRect(cur().exit[0]*S+4,cur().exit[1]*S+4,32,32);ctx.fillStyle='#102014';ctx.font='bold 9px monospace';ctx.fillText('EXIT',cur().exit[0]*S+7,cur().exit[1]*S+23);for(const n of noise){ctx.strokeStyle='#ffd36e88';ctx.lineWidth=2;ctx.beginPath();ctx.arc(n.at[0]*S+20,n.at[1]*S+20,36+(4-n.life)*8,0,Math.PI*2);ctx.stroke()}if(smoke){ctx.fillStyle='#b7c3bd55';ctx.beginPath();ctx.arc(m[0]*S+20,m[1]*S+20,70,0,Math.PI*2);ctx.fill()}ctx.fillStyle='#ff766522';ctx.beginPath();ctx.arc(m[0]*S+20,m[1]*S+20,100,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff7665';ctx.beginPath();ctx.arc(m[0]*S+20,m[1]*S+20,14,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff0e9';ctx.beginPath();ctx.arc(m[0]*S+16,m[1]*S+17,2,0,Math.PI*2);ctx.arc(m[0]*S+24,m[1]*S+17,2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d3ff7240';ctx.beginPath();ctx.arc(p[0]*S+20,p[1]*S+20,24,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d3ff72';ctx.beginPath();ctx.arc(p[0]*S+20,p[1]*S+20,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p[0]*S+20,p[1]*S+17,2,0,Math.PI*2);ctx.fill()}
-window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='arrowup'||k==='w')move(0,-1);if(k==='arrowdown'||k==='s')move(0,1);if(k==='arrowleft'||k==='a')move(-1,0);if(k==='arrowright'||k==='d')move(1,0);if(k===' ')use()});canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),gx=Math.floor((e.clientX-r.left)*W/r.width),gy=Math.floor((e.clientY-r.top)*H/r.height),dx=gx-p[0],dy=gy-p[1];if(Math.abs(dx)+Math.abs(dy)===1)move(dx,dy)});document.querySelectorAll('.item').forEach(b=>b.onclick=()=>{document.querySelectorAll('.item').forEach(x=>x.classList.remove('active'));b.classList.add('active');selected=b.dataset.item});$('restart').onclick=()=>{run++;init()};$('help').onclick=()=>flash('夜巡规则','收集关卡指定徽章后走到亮绿 EXIT。道具按空格使用。模型通过近四步方向预测你的行动，样本达到四条后会影响怪物拦截。');init()
-})();
-</script></body></html>
+<body>
+<div id="scene"></div>
 
+<div id="loading">
+<div class="t">SOLARSCOPE</div>
+<div class="bar"><i id="loadBar"></i></div>
+<div class="st" id="loadSt">正在初始化三维场景…</div>
+</div>
+
+<div id="topbar">
+<div class="brand">SOLARSCOPE<small>交互太阳系 · 三维可视化系统</small></div>
+<div id="dateChip"><div class="d" id="dateMain">—</div><div class="s" id="dateSub">模拟时刻</div></div>
+</div>
+
+<div class="panel" id="left">
+<div>
+<h3>时间机器</h3>
+<div id="timeVal">速率 ×1</div>
+<div class="btnrow">
+<div class="btn" id="btnReverse" title="倒放">◀ 倒退</div>
+<div class="btn" id="btnPause" title="暂停">⏸ 暂停</div>
+<div class="btn" id="btnForward" title="前进">前进 ▶</div>
+</div>
+<div class="speedbar">
+<div class="btn" data-speed="1">×1</div>
+<div class="btn" data-speed="10">×10</div>
+<div class="btn" data-speed="100">×100</div>
+<div class="btn" data-speed="365">×365</div>
+</div>
+<div style="margin-top:10px">
+<input type="date" id="dateJump" style="width:100%;background:rgba(30,50,90,.5);color:#dce8ff;border:1px solid rgba(120,170,255,.3);border-radius:6px;padding:6px;font-size:11px;outline:none">
+<div class="hint">跳转日期后按真实轨道根数重新排布行星</div>
+</div>
+</div>
+<div>
+<h3>图层</h3>
+<label class="tog">轨道线<input type="checkbox" id="lyOrbit" checked></label>
+<label class="tog">行星标签<input type="checkbox" id="lyLabel" checked></label>
+<label class="tog">轨迹拖尾<input type="checkbox" id="lyTrail" checked></label>
+<label class="tog">小行星带<input type="checkbox" id="lyBelt" checked></label>
+<label class="tog">星空背景<input type="checkbox" id="lyStars" checked></label>
+</div>
+<div>
+<h3>导览模式</h3>
+<div class="btn wide" id="btnTour">▶ 自动巡游八大行星</div>
+<div class="hint">相机自动飞行 + 中文解说，答辩一键播放</div>
+</div>
+</div>
+
+<div class="panel" id="right">
+<div class="tabs">
+<div class="tab active" data-tab="detail">行星详情</div>
+<div class="tab" data-tab="chart">数据图表</div>
+<div class="tab" data-tab="law">定律验证</div>
+<div class="tab" data-tab="ai">AI 识别</div>
+</div>
+
+<!-- 标签1：详情 -->
+<div class="tabpane active" id="pane-detail">
+<div id="detail">
+<div class="pname" id="dName">—</div>
+<div class="pen" id="dEn">—</div>
+<div class="grid">
+<div class="cell"><b id="dDia">—</b><span>直径</span></div>
+<div class="cell"><b id="dPer">—</b><span>公转周期</span></div>
+<div class="cell"><b id="dRot">—</b><span>自转周期</span></div>
+<div class="cell"><b id="dMoon">—</b><span>已知卫星</span></div>
+</div>
+<div class="fact" id="dFact">—</div>
+</div>
+<div id="detailHint" style="font-size:12px;color:#8fa4c8;line-height:1.7">
+<div style="font-size:13px;color:#c3d2ee;margin-bottom:8px">🔭 点击任意行星</div>
+查看直径、公转周期、卫星数量与冷知识。拖动旋转视角，滚轮缩放。
+</div>
+</div>
+
+<!-- 标签2：数据图表 -->
+<div class="tabpane" id="pane-chart">
+<div class="metricRow">
+<div class="btn active" data-metric="dia">直径</div>
+<div class="btn" data-metric="temp">温度</div>
+<div class="btn" data-metric="moon">卫星</div>
+<div class="btn" data-metric="dist">距离</div>
+</div>
+<div class="chartBox" id="barBox"><canvas id="barCanvas"></canvas><div class="chartTip">点击柱条 → 相机飞向该行星</div></div>
+<div class="hint" style="margin-top:8px">八颗行星一屏对比，数据来自真实天文测量。</div>
+</div>
+
+<!-- 标签3：定律验证 -->
+<div class="tabpane" id="pane-law">
+<div style="font-size:12px;color:#9fd8ff;font-weight:600;margin-bottom:6px">开普勒第三定律</div>
+<div class="hint" style="margin-bottom:8px">行星公转周期 T 的平方，与轨道半长轴 a 的立方成正比。</div>
+<div style="font-size:14px;text-align:center;color:#c9a6ff;margin-bottom:8px;font-family:serif">T² / a³ ≈ 常数</div>
+<div class="chartBox" style="height:150px"><canvas id="lawCanvas"></canvas></div>
+<div class="lawStat"><span>八大行星 T²/a³ 均值</span><b id="lawConst">—</b></div>
+<div class="lawStat"><span>拟合度 R²</span><b id="lawR2">—</b></div>
+<div style="font-size:11px;color:#9fd8ff;margin:12px 0 2px">拖动滑块改变轨道半径 → 预测周期</div>
+<input type="range" class="slider" id="lawSlider" min="0.3" max="35" step="0.1" value="1">
+<div class="predRow"><span>轨道半径 a</span><span id="predA">1.00 AU</span></div>
+<div class="predRow"><span>模型预测周期</span><span id="predT">—</span></div>
+<div class="predRow"><span>真实周期（地球=1）</span><span id="realT">1.00 年</span></div>
+<div class="hint" style="margin-top:8px">这就是「数据→拟合规律→预测→对比真值」——与机器学习的监督学习思路一致。</div>
+</div>
+
+<!-- 标签4：AI 识别 -->
+<div class="tabpane" id="pane-ai">
+<div style="font-size:12px;color:#9fd8ff;font-weight:600;margin-bottom:6px">CNN 行星识别</div>
+<div class="hint" style="margin-bottom:10px">上传一张行星图片，从零手写的卷积神经网络判断是哪颗行星。模型在浏览器本地推理，不联网。</div>
+<label class="btn wide" style="display:block;text-align:center;cursor:pointer" for="aiFile">📷 选择行星图片</label>
+<input type="file" id="aiFile" accept="image/*" style="display:none">
+<div id="aiPreview" style="display:none;margin:10px 0;text-align:center">
+<canvas id="aiCanvas" width="96" height="96" style="width:96px;height:96px;border-radius:50%;border:1px solid rgba(120,170,255,.3);object-fit:cover"></canvas>
+</div>
+<div id="aiResult" style="display:none">
+<div class="lawStat" style="margin-top:4px"><span>识别结果</span><b id="aiTop">—</b></div>
+<div id="aiBars" style="margin-top:10px"></div>
+<div class="hint" id="aiNote" style="margin-top:8px"></div>
+</div>
+<div id="aiIdle" class="hint" style="margin-top:12px;text-align:center;line-height:1.8">
+支持木星、地球、火星等八类行星<br>识别结果实时显示各类置信度
+</div>
+</div>
+
+<div>
+<h3>真实位置校准</h3>
+<div class="hint" style="margin-bottom:8px">基于 J2000 轨道六根数与开普勒方程求解，行星角为真实近似位置，轨道半径经可视化压缩。</div>
+<div class="btn wide" id="btnToday">⟳ 回到今天</div>
+</div>
+</div>
+
+<div id="bottom">
+<div class="btn" id="btnZoomIn">＋</div>
+<div class="btn" id="btnZoomOut">－</div>
+<div class="sep"></div>
+<select id="quality"><option value="high">画质：高</option><option value="mid">画质：中</option><option value="low">画质：低</option></select>
+<div class="btn" id="btnCompare">尺寸对比尺</div>
+<div class="btn" id="btnCourse" style="border-color:rgba(150,190,255,.5)">课程关联</div>
+<div class="btn" id="btnShot">截图</div>
+<div class="btn" id="btnFull">全屏</div>
+</div>
+
+<div id="narration"><div class="np" id="narPos">1 / 8</div><div class="nt" id="narTitle">—</div><div class="nb" id="narBody">—</div></div>
+
+<div id="modal"><div class="box"><span class="close" id="modalClose">×</span><h2>行星尺寸对比尺</h2><div class="sub">若太阳直径 = 100%，各行星真实直径占比</div><div id="cmpList"></div></div></div>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/CopyShader.js"></script>
+<script src="lib/LuminosityHighPassShader.js"></script>
+<script src="lib/EffectComposer.js"></script>
+<script src="lib/RenderPass.js"></script>
+<script src="lib/ShaderPass.js"></script>
+<script src="lib/UnrealBloomPass.js"></script>
+<script src="textures.js"></script>
+<script src="model.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var loadBar=$('loadBar'),loadSt=$('loadSt');
+function progress(p,s){loadBar.style.width=p+'%';if(s)loadSt.textContent=s}
+
+// ---------- 行星数据（含 J2000 轨道根数与真实参数） ----------
+var PLANETS=[
+ {key:'mercury',cn:'水星',en:'MERCURY',disp:6,r:.38,dia:'4,879 km',per:'88 天',rot:'58.6 天',moon:'0',fact:'水星上的一昼夜（176 地球日）比它的一年（88 天）还长。表面昼夜温差可达 600℃。',a:.3871,e:.2056,i:7.005,om:48.331,w:29.125,M0:174.796,T:87.969,spin:.002,color:0x9aa3b0},
+ {key:'venus',cn:'金星',en:'VENUS',disp:8.6,r:.62,dia:'12,104 km',per:'225 天',rot:'243 天',moon:'0',fact:'金星自转方向与多数行星相反，是太阳系最热的行星，表面约 464℃，足以熔化铅。',a:.7233,e:.0068,i:3.395,om:76.680,w:54.884,M0:50.115,T:224.701,spin:-.0001,color:0xd9b382},
+ {key:'earth',cn:'地球',en:'EARTH',disp:11.5,r:.65,dia:'12,742 km',per:'365.25 天',rot:'23.9 小时',moon:'1',fact:'目前已知唯一存在生命的行星。表面 71% 被液态水覆盖，大气中含有 21% 的氧气。',a:1.0,e:.0167,i:0,om:-11.261,w:114.208,M0:357.517,T:365.256,spin:.48,color:0x4f8fd8},
+ {key:'mars',cn:'火星',en:'MARS',disp:15,r:.45,dia:'6,779 km',per:'687 天',rot:'24.6 小时',moon:'2',fact:'火星拥有太阳系最高的火山——奥林帕斯山，高约 22 公里，是珠穆朗玛峰的近 3 倍。',a:1.5237,e:.0934,i:1.850,om:49.558,w:286.502,M0:19.373,T:686.980,spin:.47,color:0xc1562f},
+ {key:'jupiter',cn:'木星',en:'JUPITER',disp:22,r:2.2,dia:'139,820 km',per:'11.86 年',rot:'9.9 小时',moon:'95',fact:'木星大红斑是一场持续了至少 350 年的巨型风暴，直径比地球还大。木星是太阳系最大的行星。',a:5.2029,e:.0489,i:1.303,om:100.464,w:273.867,M0:20.020,T:4332.589,spin:1.0,color:0xc9a878},
+ {key:'saturn',cn:'土星',en:'SATURN',disp:30,r:1.85,dia:'116,460 km',per:'29.46 年',rot:'10.7 小时',moon:'146',fact:'土星平均密度小于水，如果有足够大的水池，它能浮起来。光环主要由冰粒与岩石碎片组成。',a:9.5367,e:.0565,i:2.485,om:113.665,w:339.392,M0:317.020,T:10759.22,spin:.9,color:0xe0c68c,ring:true},
+ {key:'uranus',cn:'天王星',en:'URANUS',disp:38,r:1.2,dia:'50,724 km',per:'84 年',rot:'17.2 小时',moon:'28',fact:'天王星自转轴倾斜约 98°，几乎是"躺着"绕太阳滚动，导致两极各有长达 42 年的极昼与极夜。',a:19.1892,e:.0463,i:.773,om:74.006,w:96.998,M0:142.239,T:30685.4,spin:-.6,color:0x9fdce0},
+ {key:'neptune',cn:'海王星',en:'NEPTUNE',disp:46,r:1.16,dia:'49,244 km',per:'164.8 年',rot:'16.1 小时',moon:'16',fact:'海王星风速可超过 2,100 km/h，是太阳系风最快的行星。它是唯一先由数学计算预言、后被观测发现的行星。',a:30.0699,e:.0086,i:1.770,om:131.784,w:273.187,M0:256.228,T:60189,spin:.6,color:0x4a68d8}
+];
+
+var NARR=[
+'太阳占太阳系总质量的 99.86%，核心温度约 1500 万摄氏度。它是整个太阳系的引力中心与能量之源。',
+'水星是最靠近太阳的行星，布满陨石坑的表面记录着太阳系早期的撞击历史。',
+'金星被浓厚的二氧化碳大气与硫酸云包裹，强烈的温室效应使它成为最热的行星。',
+'地球——我们唯一的家。液态水、适宜的温度和磁场共同孕育了生命。',
+'火星表面的氧化铁让它呈现红色。这里有太阳系最高的火山，也是人类探测的首选目标。',
+'木星是太阳系的巨人，质量是其余所有行星总和的 2.5 倍，大红斑风暴已持续数百年。',
+'土星以壮丽的光环闻名，环的跨度超过 28 万公里，却薄得只有几十米。',
+'天王星是一颗冰巨星，"躺着"自转的姿态让它的季节变化极端而漫长。',
+'海王星是最远的行星，深蓝色大气中刮着太阳系最猛烈的风暴。'
+];
+
+// ---------- 场景基础 ----------
+var scene=new THREE.Scene();
+scene.fog=new THREE.FogExp2(0x03050d,0.0016);
+var camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,2000);
+camera.position.set(0,42,74);
+var renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.15;
+$('scene').appendChild(renderer.domElement);
+
+var controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.06;
+controls.minDistance=8;controls.maxDistance=260;
+
+// 后期辉光
+var composer=new THREE.EffectComposer(renderer);
+composer.addPass(new THREE.RenderPass(scene,camera));
+var bloom=new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),1.25,.7,.18);
+composer.addPass(bloom);
+
+progress(25,'构建星空背景…');
+
+// ---------- 星空（多层） ----------
+function makeStars(count,size,spread,color,opacity){
+ var g=new THREE.BufferGeometry(),p=new Float32Array(count*3);
+ for(var k=0;k<count;k++){
+  var r=spread*(.5+Math.random()*.5),th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1);
+  p[k*3]=r*Math.sin(ph)*Math.cos(th);p[k*3+1]=r*Math.cos(ph);p[k*3+2]=r*Math.sin(ph)*Math.sin(th);
+ }
+ g.setAttribute('position',new THREE.BufferAttribute(p,3));
+ var m=new THREE.PointsMaterial({color:color,size:size,transparent:true,opacity:opacity,sizeAttenuation:true,depthWrite:false});
+ return new THREE.Points(g,m);
+}
+var starGroup=new THREE.Group();
+starGroup.add(makeStars(6000,.45,900,0xffffff,.85));
+starGroup.add(makeStars(1800,.9,880,0x8fc0ff,.6));
+starGroup.add(makeStars(600,1.6,860,0xffd9a0,.5));
+scene.add(starGroup);
+
+// 星云（大尺度半透明精灵）
+function nebulaTex(c1,c2){
+ var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');
+ var g=x.createRadialGradient(128,128,0,128,128,128);
+ g.addColorStop(0,c1);g.addColorStop(.4,c2);g.addColorStop(1,'rgba(0,0,0,0)');
+ x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c);
+}
+var nebula1=new THREE.Sprite(new THREE.SpriteMaterial({map:nebulaTex('rgba(90,60,180,.35)','rgba(40,30,120,.12)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+nebula1.position.set(-180,90,-320);nebula1.scale.set(420,420,1);starGroup.add(nebula1);
+var nebula2=new THREE.Sprite(new THREE.SpriteMaterial({map:nebulaTex('rgba(30,120,180,.28)','rgba(20,60,120,.1)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+nebula2.position.set(220,-70,-360);nebula2.scale.set(380,380,1);starGroup.add(nebula2);
+
+progress(45,'生成太阳与行星…');
+
+// ---------- 太阳 ----------
+var loader=new THREE.TextureLoader();
+function tex(key){var t=loader.load(window.TEX[key]);t.encoding=THREE.sRGBEncoding;return t}
+var sunTex=tex('sun');
+var sun=new THREE.Mesh(new THREE.SphereGeometry(3.4,64,48),new THREE.MeshBasicMaterial({map:sunTex}));
+scene.add(sun);
+// 太阳光晕
+var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:nebulaTex('rgba(255,200,90,.95)','rgba(255,120,30,.35)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+glow.scale.set(20,20,1);scene.add(glow);
+var glow2=new THREE.Sprite(new THREE.SpriteMaterial({map:nebulaTex('rgba(255,170,60,.5)','rgba(255,90,20,.15)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+glow2.scale.set(34,34,1);scene.add(glow2);
+var sunLight=new THREE.PointLight(0xfff2dd,2.6,600,1.2);scene.add(sunLight);
+scene.add(new THREE.AmbientLight(0x324060,.55));
+
+// ---------- 行星 ----------
+var planetObjs=[],labelEls=[];
+PLANETS.forEach(function(p,idx){
+ var grp=new THREE.Group();
+ var mat=new THREE.MeshStandardMaterial({map:tex(p.key),roughness:.85,metalness:.05});
+ var mesh=new THREE.Mesh(new THREE.SphereGeometry(p.r,48,32),mat);
+ mesh.userData.planet=idx;
+ grp.add(mesh);
+ // 大气辉光
+ var atm=new THREE.Sprite(new THREE.SpriteMaterial({map:nebulaTex('rgba(150,200,255,.35)','rgba(90,140,255,.08)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+ atm.scale.set(p.r*3.2,p.r*3.2,1);grp.add(atm);
+ // 土星环
+ if(p.ring){
+  var ringGeo=new THREE.RingGeometry(p.r*1.4,p.r*2.5,96,1);
+  var ringTex=loader.load(window.TEX.saturn_ring);
+  var ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:0xd8c39a,alphaMap:ringTex,side:THREE.DoubleSide,transparent:true,opacity:.85,depthWrite:false}));
+  ring.rotation.x=Math.PI/2-.35;grp.add(ring);
+ }
+ scene.add(grp);
+ // 轨道线
+ var pts=[],seg=180;
+ for(var s=0;s<=seg;s++){var a=s/seg*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*p.disp,0,Math.sin(a)*p.disp))}
+ var orbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x3d5a80,transparent:true,opacity:.38}));
+ scene.add(orbit);
+ // 轨迹拖尾
+ var TL=52,tp=new Float32Array(TL*3),tc=new Float32Array(TL*3),base=new THREE.Color(p.color);
+ var tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(tp,3));tg.setAttribute('color',new THREE.BufferAttribute(tc,3));
+ for(var t=0;t<TL;t++){var f=1-t/TL;tc[t*3]=base.r*f;tc[t*3+1]=base.g*f;tc[t*3+2]=base.b*f}
+ var trail=new THREE.Line(tg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
+ scene.add(trail);
+ // 标签
+ var lab=document.createElement('div');lab.className='label';lab.textContent=p.cn;document.body.appendChild(lab);labelEls.push(lab);
+ planetObjs.push({data:p,grp:grp,mesh:mesh,orbit:orbit,trail:trail,trailArr:tp,lab:lab,angle:0,pos:new THREE.Vector3()});
+});
+
+// 小行星带
+var beltGeo=new THREE.BufferGeometry(),bp=new Float32Array(2200*3);
+for(var b=0;b<2200;b++){var a=Math.random()*Math.PI*2,r=17.5+Math.random()*3.2;bp[b*3]=Math.cos(a)*r;bp[b*3+1]=(Math.random()-.5)*1.2;bp[b*3+2]=Math.sin(a)*r}
+beltGeo.setAttribute('position',new THREE.BufferAttribute(bp,3));
+var belt=new THREE.Points(beltGeo,new THREE.PointsMaterial({color:0x9a8c78,size:.08,transparent:true,opacity:.6}));
+scene.add(belt);
+
+progress(70,'校准轨道算法…');
+
+// ---------- 开普勒轨道求解 ----------
+var J2000=Date.UTC(2000,0,1,12,0,0);
+var simDate=new Date();
+var speed=1,direction=1,paused=false;
+function keplerAngle(p,date){
+ var days=(date.getTime()-J2000)/86400000;
+ var n=2*Math.PI/p.T;
+ var M=p.M0*Math.PI/180+n*days;
+ M=((M%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+ var E=M;
+ for(var k=0;k<8;k++){E=E-(E-p.e*Math.sin(E)-M)/(1-p.e*Math.cos(E))}
+ var nu=2*Math.atan2(Math.sqrt(1+p.e)*Math.sin(E/2),Math.sqrt(1-p.e)*Math.cos(E/2));
+ return nu+p.w*Math.PI/180;
+}
+function placePlanets(){
+ planetObjs.forEach(function(o){o.angle=keplerAngle(o.data,simDate)});
+}
+
+// ---------- 显示更新 ----------
+var labelOn=true;
+function updatePosition(){
+ planetObjs.forEach(function(o,idx){
+  var a=o.angle,r=o.data.disp;
+  o.pos.set(Math.cos(a)*r,0,-Math.sin(a)*r);
+  o.grp.position.copy(o.pos);
+  // 拖尾：历史角度
+  var ta=o.trailArr;
+  for(var t=0;t<52;t++){
+   var aa=a-direction*t*.006;
+   ta[t*3]=Math.cos(aa)*r;ta[t*3+1]=0;ta[t*3+2]=-Math.sin(aa)*r;
+  }
+  o.trail.geometry.attributes.position.needsUpdate=true;
+ });
+}
+function updateLabels(){
+ if(!labelOn)return;
+ var v=new THREE.Vector3();
+ planetObjs.forEach(function(o){
+  v.copy(o.pos);v.y+=o.data.r+1.2;v.project(camera);
+  var x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight;
+  if(v.z<1){o.lab.style.display='block';o.lab.style.left=x+'px';o.lab.style.top=y+'px'}
+  else o.lab.style.display='none';
+ });
+}
+function updateDate(){
+ $('dateMain').textContent=simDate.toISOString().slice(0,10);
+ $('dateSub').textContent='模拟时刻 · '+speed+'× · '+(paused?'已暂停':(direction>0?'前进':'倒退'));
+}
+
+// ---------- 交互 ----------
+var ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+renderer.domElement.addEventListener('click',function(e){
+ if(touring)return;
+ mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;
+ ray.setFromCamera(mouse,camera);
+ var hits=ray.intersectObjects(planetObjs.map(function(o){return o.mesh}));
+ if(hits.length){showDetail(hits[0].object.userData.planet)}
+});
+function showDetail(i){
+ switchTab('detail');
+ if(i<0){$('detail').style.display='none';$('detailHint').style.display='block';return}
+ var p=PLANETS[i];
+ $('detailHint').style.display='none';$('detail').style.display='block';
+ $('dName').textContent=p.cn;$('dEn').textContent=p.en;
+ $('dDia').textContent=p.dia;$('dPer').textContent=p.per;$('dRot').textContent=p.rot;
+ $('dMoon').textContent=p.moon;$('dFact').textContent=p.fact;
+}
+
+// ---------- 右侧标签页 ----------
+function switchTab(name){
+ document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.dataset.tab===name)});
+ document.querySelectorAll('.tabpane').forEach(function(p){p.classList.toggle('active',p.id==='pane-'+name)});
+ if(name==='chart')drawBar();
+ if(name==='law')drawLaw();
+}
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){switchTab(this.dataset.tab)}});
+
+// ---------- 数据柱图 ----------
+var METRIC={
+ dia :{vals:[4879,12104,12742,6779,139820,116460,50724,49244],fmt:function(v){return (v/1000).toFixed(1)+'k km'},color:'#5aa0ff'},
+ temp:{vals:[167,464,15,-63,-145,-178,-224,-214],fmt:function(v){return v+'℃'},color:'#ff9a6c'},
+ moon:{vals:[0,0,1,2,95,146,28,16],fmt:function(v){return v+' 颗'},color:'#9a7fe0'},
+ dist:{vals:[.387,.723,1,1.524,5.203,9.537,19.189,30.07],fmt:function(v){return v.toFixed(2)+' AU'},color:'#5fd0a0'}
+};
+var curMetric='dia',barRects=[];
+function setupCanvas(cv){
+ var dpr=Math.min(devicePixelRatio,2),w=cv.clientWidth,h=cv.clientHeight;
+ cv.width=w*dpr;cv.height=h*dpr;var x=cv.getContext('2d');x.scale(dpr,dpr);
+ return {x:x,w:w,h:h};
+}
+function drawBar(){
+ var cv=$('barCanvas'),s=setupCanvas(cv),x=s.x,W=s.w,H=s.h;
+ x.clearRect(0,0,W,H);
+ var m=METRIC[curMetric],vals=m.vals,max=Math.max.apply(null,vals.map(Math.abs))||1;
+ var left=44,right=64,top=8,rowH=(H-top-6)/8,barW=W-left-right;
+ barRects=[];
+ for(var k=0;k<8;k++){
+  var y=top+k*rowH,v=vals[k],ratio=Math.abs(v)/max;
+  var bw=Math.max(2,ratio*barW);
+  x.fillStyle='rgba(140,165,205,.85)';x.font='10px sans-serif';x.textAlign='right';
+  x.fillText(PLANETS[k].cn,left-6,y+rowH*.66);
+  x.fillStyle='rgba(120,170,255,.08)';x.fillRect(left,y+3,barW,rowH-7);
+  x.fillStyle=m.color;x.globalAlpha=.85;x.fillRect(left,y+3,bw,rowH-7);x.globalAlpha=1;
+  x.fillStyle='#dce8ff';x.textAlign='left';x.font='10px sans-serif';
+  x.fillText(m.fmt(v),left+bw+5,y+rowH*.66);
+  barRects.push({y0:y,y1:y+rowH,i:k});
+ }
+}
+$('barCanvas').parentNode.onclick=function(e){
+ var r=$('barCanvas').getBoundingClientRect(),y=e.clientY-r.top;
+ for(var k=0;k<barRects.length;k++){if(y>=barRects[k].y0&&y<barRects[k].y1){flyTo(k);return}}
+};
+document.querySelectorAll('[data-metric]').forEach(function(b){
+ b.onclick=function(){curMetric=this.dataset.metric;document.querySelectorAll('[data-metric]').forEach(function(z){z.classList.remove('active')});this.classList.add('active');drawBar()};
+});
+
+// 相机飞向行星
+var flyTarget=null;
+function flyTo(i){flyTarget=i;showDetail(i);switchTab('detail')}
+
+// ---------- 开普勒第三定律 ----------
+function drawLaw(){
+ var cv=$('lawCanvas'),s=setupCanvas(cv),x=s.x,W=s.w,H=s.h;
+ x.clearRect(0,0,W,H);
+ var pad={l:34,r:12,t:12,b:22},pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+ var lna=PLANETS.map(function(p){return Math.log(p.a)}),lnT=PLANETS.map(function(p){return Math.log(p.T/365.25)});
+ // 最小二乘拟合 lnT = k*lna + b
+ var n=8,sa=0,st=0,saa=0,sat=0;
+ for(var i=0;i<n;i++){sa+=lna[i];st+=lnT[i];saa+=lna[i]*lna[i];sat+=lna[i]*lnT[i]}
+ var k=(n*sat-sa*st)/(n*saa-sa*sa),b=(st-k*sa)/n;
+ var ya=lnT.map(function(t,i){return t}),pred=lnA=>k*lnA+b,mean=st/n;
+ var ss=0,ssr=0;
+ for(var i=0;i<n;i++){ss+=(ya[i]-mean)*(ya[i]-mean);ssr+=(ya[i]-pred(lna[i]))*(ya[i]-pred(lna[i]))}
+ var r2=1-ssr/ss;
+ // 轴
+ var amin=Math.min.apply(null,lna),amax=Math.max.apply(null,lna),tmin=Math.min.apply(null,lnT),tmax=Math.max.apply(null,lnT);
+ function px(la){return pad.l+(la-amin)/(amax-amin)*pw}
+ function py(lt){return H-pad.b-(lt-tmin)/(tmax-tmin)*ph}
+ x.strokeStyle='rgba(120,170,255,.18)';x.lineWidth=1;
+ x.beginPath();x.moveTo(pad.l,pad.t);x.lineTo(pad.l,H-pad.b);x.lineTo(W-pad.r,H-pad.b);x.stroke();
+ x.fillStyle='rgba(140,165,205,.75)';x.font='9px sans-serif';x.textAlign='center';
+ x.fillText('log a',W-pad.r,H-6);x.textAlign='left';x.fillText('log T',4,pad.t+6);
+ // 拟合直线
+ x.strokeStyle='#9a7fe0';x.lineWidth=1.5;x.beginPath();
+ x.moveTo(px(amin),py(pred(amin)));x.lineTo(px(amax),py(pred(amax)));x.stroke();
+ // 散点
+ PLANETS.forEach(function(p,i){
+  var cx=px(lna[i]),cy=py(lnT[i]);
+  x.fillStyle='#7fd4ff';x.beginPath();x.arc(cx,cy,3.5,0,Math.PI*2);x.fill();
+  x.fillStyle='rgba(160,185,225,.75)';x.font='9px sans-serif';x.textAlign='left';
+  x.fillText(p.cn,cx+5,cy+3);
+ });
+ var consts=PLANETS.map(function(p){var T=p.T/365.25;return T*T/(p.a*p.a*p.a)});
+ var avg=consts.reduce(function(a,b){return a+b},0)/8;
+ $('lawConst').textContent=avg.toFixed(3);
+ $('lawR2').textContent=r2.toFixed(4);
+}
+// 滑块预测（T² = a³，以地球为基准）
+function updateLawPrediction(){
+ var a=parseFloat($('lawSlider').value);
+ var T=Math.pow(a,1.5);
+ $('predA').textContent=a.toFixed(2)+' AU';
+ $('predT').textContent=T.toFixed(2)+' 年';
+ // 找真实值：按 a 最接近的行星
+ var best=0,bd=1e9;
+ PLANETS.forEach(function(p,i){var d=Math.abs(p.a-a);if(d<bd){bd=d;best=i}});
+ $('realT').textContent=(PLANETS[best].T/365.25).toFixed(2)+' 年 ('+PLANETS[best].cn+')';
+ if($('pane-law').classList.contains('active'))drawLaw();
+}
+$('lawSlider').oninput=updateLawPrediction;
+
+// ---------- AI 行星识别 ----------
+var aiReady=false;
+function initAI(){
+ if(!window.CNN||!window.CNN_MODEL){$('aiIdle').textContent='模型文件未加载';return}
+ aiReady=true;
+ $('aiIdle').innerHTML='模型已就绪 · 手写 CNN（8 类）<br>上传行星图片开始识别';
+}
+$('aiFile').onchange=function(e){
+ var file=e.target.files[0];if(!file||!aiReady)return;
+ var img=new Image(),url=URL.createObjectURL(file);
+ img.onload=function(){
+  var cv=$('aiCanvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  cx.clearRect(0,0,96,96);cx.drawImage(img,0,0,96,96);
+  $('aiPreview').style.display='block';
+  // 缩放到 48x48 取像素
+  var small=document.createElement('canvas');small.width=small.height=48;
+  var sx=small.getContext('2d',{willReadFrequently:true});sx.drawImage(img,0,0,48,48);
+  var d=sx.getImageData(0,0,48,48).data;
+  var px=new Float32Array(48*48*3);
+  for(var i=0;i<48*48;i++){px[i*3]=d[i*4]/255;px[i*3+1]=d[i*4+1]/255;px[i*3+2]=d[i*4+2]/255}
+  var res=window.CNN.predict(px);
+  $('aiResult').style.display='block';$('aiIdle').style.display='none';
+  $('aiTop').textContent=res[0].cn+' '+(res[0].p*100).toFixed(1)+'%';
+  var bars=$('aiBars');bars.innerHTML='';
+  var cols=['#5aa0ff','#9a7fe0','#5fd0a0','#ff9a6c'];
+  res.slice(0,5).forEach(function(r,k){
+   var row=document.createElement('div');row.className='cmp';
+   row.innerHTML='<div class="cn">'+r.cn+'</div><div class="cbar" style="width:'+Math.max(6,r.p*110)+'px;background:'+cols[k%4]+'">'+(r.p*100).toFixed(1)+'%</div>';
+   bars.appendChild(row)
+  });
+  var conf=res[0].p;
+  $('aiNote').textContent=conf>.6?'置信度较高，识别可信。':conf>.35?'置信度中等，建议换一张更清晰的行星正视图。':'置信度较低——可能不是八类行星之一，或图片与训练数据差异较大。';
+  URL.revokeObjectURL(url);
+ };
+ img.src=url;
+};
+
+// 时间控制
+$('btnPause').onclick=function(){paused=!paused;this.textContent=paused?'▶ 继续':'⏸ 暂停';this.classList.toggle('active',paused)};
+$('btnReverse').onclick=function(){direction=-1;$('btnReverse').classList.add('active');$('btnForward').classList.remove('active')};
+$('btnForward').onclick=function(){direction=1;$('btnForward').classList.add('active');$('btnReverse').classList.remove('active')};
+document.querySelectorAll('[data-speed]').forEach(function(b){
+ b.onclick=function(){speed=parseFloat(b.dataset.speed);document.querySelectorAll('[data-speed]').forEach(function(x){x.classList.remove('active')});b.classList.add('active')};
+});
+$('dateJump').onchange=function(){if(this.value){simDate=new Date(this.value+'T12:00:00');placePlanets();updateDate()}};
+$('btnToday').onclick=function(){simDate=new Date();placePlanets();updateDate()};
+
+// 图层
+$('lyOrbit').onchange=function(){planetObjs.forEach(function(o){o.orbit.visible=this.checked},this)};
+$('lyLabel').onchange=function(){labelOn=this.checked;labelEls.forEach(function(l){l.style.display=labelOn?'block':'none'})};
+$('lyTrail').onchange=function(){planetObjs.forEach(function(o){o.trail.visible=this.checked},this)};
+$('lyBelt').onchange=function(){belt.visible=this.checked};
+$('lyStars').onchange=function(){starGroup.visible=this.checked};
+
+// 底部
+$('btnZoomIn').onclick=function(){camera.position.multiplyScalar(.82)};
+$('btnZoomOut').onclick=function(){camera.position.multiplyScalar(1.22)};
+$('quality').onchange=function(){
+ var q=this.value,pr=q==='high'?Math.min(devicePixelRatio,2):q==='mid'?1:.7;
+ renderer.setPixelRatio(pr);bloom.strength=q==='low'?.7:1.25;
+};
+$('btnFull').onclick=function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen()};
+$('btnShot').onclick=function(){
+ composer.render();
+ var a=document.createElement('a');a.download='SolarScope_'+Date.now()+'.png';a.href=renderer.domElement.toDataURL('image/png');a.click();
+};
+var modalBox=$('modal').querySelector('.box');
+var modalOriginal=modalBox.innerHTML;
+function openModal(){modalBox.innerHTML=modalOriginal;$('modal').style.display='flex'}
+$('btnCompare').onclick=function(){
+ openModal();
+ var list=$('cmpList'),sunD=1392700,arr=PLANETS.slice().sort(function(a,b){return parseFloat(b.dia.replace(/,/g,''))-parseFloat(a.dia.replace(/,/g,''))});
+ var colors=['#d9a86c','#d9b382','#4f8fd8','#c1562f','#c9a878','#e0c68c','#9fdce0','#4a68d8'];
+ arr.forEach(function(p,k){var d=parseFloat(p.dia.replace(/,/g,'')),w=Math.max(4,d/sunD*100*5);
+  var el=document.createElement('div');el.className='cmp';
+  el.innerHTML='<div class="cn">'+p.cn+'</div><div class="cbar" style="width:'+w+'px;background:'+colors[k]+'">'+(d/sunD*100).toFixed(2)+'%</div>';
+  list.appendChild(el)});
+};
+$('btnCourse').onclick=function(){
+ openModal();
+ modalBox.innerHTML='<span class="close">×</span>'+
+ '<h2>与深度学习课程的关联</h2><div class="sub">本项目聚焦可视化与交互，是「模型可视化与结果展示」方向的技术基础</div>'+
+ '<div class="sec">1. 方法同构 · 迭代优化</div>'+
+ '<p>开普勒方程 M = E − e·sinE 用牛顿迭代求解，与神经网络的梯度下降同属「迭代逼近最优解」的数值优化范式——步长过大震荡、过小收敛慢，规律完全一致。</p>'+
+ '<div class="sec">2. 可视化技术基础</div>'+
+ '<p>深度学习训练依赖可视化：损失曲线、特征图热力图、Grad-CAM 注意力图。本项目的 WebGL 渲染管线、颜色映射、交互控制正是这类可视化界面的底层技术。</p>'+
+ '<div class="sec">3. 可扩展为智能系统</div>'+
+ '<p>可接入 CNN 行星图像识别模型作为后端，本系统作为可视化前端：识别结果回传后高亮对应行星并显示置信度，形成「智能识别 + 可视化展示」完整系统。</p>'+
+ '<div><span class="tag">开普勒方程</span><span class="tag">牛顿迭代</span><span class="tag">WebGL 渲染</span><span class="tag">CNN 扩展接口</span></div>';
+};
+$('modal').addEventListener('click',function(e){if(e.target.classList.contains('close')||e.target===$('modal'))this.style.display='none'});
+
+// ---------- 导览模式 ----------
+var touring=false,tourIdx=-1,tourPhase=0,tourTimer=0;
+function startTour(){touring=true;tourIdx=-1;nextTourStep()}
+function nextTourStep(){
+ tourIdx++;
+ if(tourIdx>=9){stopTour();return}
+ $('narration').style.display='block';
+ $('narPos').textContent=(tourIdx+1)+' / 9';
+ if(tourIdx===0){$('narTitle').textContent='☀ 太阳';$('narBody').textContent=NARR[0];tourTarget={x:0,y:0,z:0},tourDist=22;showDetail(-1)}
+ else{var p=PLANETS[tourIdx-1];$('narTitle').textContent=p.cn+' · '+p.en;$('narBody').textContent=NARR[tourIdx];showDetail(tourIdx-1);tourDist=Math.max(6,p.r*7)}
+ tourPhase=0;
+}
+function stopTour(){touring=false;$('narration').style.display='none';$('btnTour').classList.remove('active');$('btnTour').textContent='▶ 自动巡游八大行星'}
+$('btnTour').onclick=function(){if(touring){stopTour()}else{this.classList.add('active');this.textContent='■ 停止巡游';startTour()}};
+var tourTarget={x:0,y:0,z:0},tourDist=22;
+
+// ---------- 动画循环 ----------
+var clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);
+ var dt=clock.getDelta();
+ if(!paused){
+  var days=dt*speed*direction*2.2;
+  simDate=new Date(simDate.getTime()+days*86400000);
+  placePlanets();updateDate();
+ }
+ planetObjs.forEach(function(o){o.mesh.rotation.y+=dt*o.data.spin*2});
+ sun.rotation.y+=dt*.04;
+ updatePosition();
+ // 导览相机
+ if(touring){
+  var tp;
+  if(tourIdx===0)tp=new THREE.Vector3(0,0,0);
+  else{var o=planetObjs[tourIdx-1];tp=o.pos.clone()}
+  var off=new THREE.Vector3(tp.x*0.25,tourDist*.5,tourDist).normalize().multiplyScalar(tourDist);
+  var want=tp.clone().add(off);
+  camera.position.lerp(want,.035);
+  controls.target.lerp(tp,.06);
+  tourTimer+=dt;
+  if(tourTimer>6){tourTimer=0;nextTourStep()}
+ }else if(flyTarget!==null){
+  var o=planetObjs[flyTarget],tp=o.pos.clone(),dist=Math.max(6,o.data.r*7);
+  var off=new THREE.Vector3(tp.x*.25,dist*.5,dist).normalize().multiplyScalar(dist);
+  camera.position.lerp(tp.clone().add(off),.05);
+  controls.target.lerp(tp,.08);
+  if(camera.position.distanceTo(tp.clone().add(off))<.6)flyTarget=null;
+ }else controls.update();
+ updateLabels();
+ composer.render();
+}
+window.addEventListener('resize',function(){
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);
+});
+
+// ---------- 启动 ----------
+document.querySelectorAll('[data-speed]')[0].classList.add('active');
+placePlanets();updatePosition();updateDate();
+updateLawPrediction();initAI();
+window.addEventListener('resize',function(){drawBar();drawLaw()});
+animate();
+progress(100,'准备就绪');
+setTimeout(function(){$('loading').style.display='none'},450);
+})();
+</script>
+</body>
+</html>
